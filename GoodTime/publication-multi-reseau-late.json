@@ -1,0 +1,116 @@
+{
+  "name": "Publication Multi-Réseau Late",
+  "id": "uiHi4QuFI4twt9jU",
+  "nodes": [
+    {
+      "id": "trigger",
+      "name": "Cron 5min",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 300],
+      "parameters": {
+        "rule": {
+          "interval": [{"field": "minutes", "minutesInterval": 5}]
+        }
+      }
+    },
+    {
+      "id": "get_content",
+      "name": "Get Contenus Prets",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [220, 300],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "tableId": "contenu",
+        "returnAll": true,
+        "filters": {
+          "conditions": [
+            {"keyName": "statut", "keyValue": "Pret a publier", "condition": "eq"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "get_user",
+      "name": "Get User Late Accounts",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [440, 300],
+      "parameters": {
+        "resource": "row",
+        "operation": "getAll",
+        "tableId": "users",
+        "returnAll": false,
+        "limit": 1,
+        "filters": {
+          "conditions": [
+            {"keyName": "telegram_id", "keyValue": "={{ $json.telegram_id }}", "condition": "eq"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "merge_data",
+      "name": "Preparer Publication",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 300],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const contenu = $('Get Contenus Prets').item.json;\nconst user = $json;\n\nconst platformMap = {\n  'instagram': { platform: 'instagram', accountField: 'late_account_instagram' },\n  'linkedin': { platform: 'linkedin', accountField: 'late_account_linkedin' },\n  'facebook': { platform: 'facebook', accountField: 'late_account_facebook' },\n  'youtube': { platform: 'youtube', accountField: 'late_account_youtube' }\n};\n\nconst reseau = contenu.reseau_cible;\nconst mapping = platformMap[reseau];\n\nif (!mapping) {\n  throw new Error(`Reseau non supporte: ${reseau}`);\n}\n\nconst accountId = user[mapping.accountField];\nif (!accountId) {\n  throw new Error(`Compte Late manquant pour ${reseau} (user: ${user.nom})`);\n}\n\nconst mediaItems = [];\nif (contenu.lien_video_dropbox) {\n  mediaItems.push({ type: 'video', url: contenu.lien_video_dropbox });\n} else if (contenu.lien_visuel) {\n  mediaItems.push({ type: 'image', url: contenu.lien_visuel });\n}\n\nreturn {\n  json: {\n    contenu_id: contenu.id,\n    reseau: reseau,\n    platform: mapping.platform,\n    accountId: accountId,\n    profileId: user.late_profile_id,\n    text: contenu.contenu || '',\n    titre: contenu.titre || '',\n    mediaItems: mediaItems,\n    publishNow: true\n  }\n};"
+      }
+    },
+    {
+      "id": "post_late",
+      "name": "Publier via Late API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [880, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://getlate.dev/api/v1/posts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "lateApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {"name": "Content-Type", "value": "application/json"}
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: $json.text, publishNow: true, platforms: [{ platform: $json.platform, accountId: $json.accountId }], mediaItems: $json.mediaItems.length > 0 ? $json.mediaItems : undefined }) }}"
+      }
+    },
+    {
+      "id": "update_statut",
+      "name": "Marquer Publie",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [1100, 300],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "tableId": "contenu",
+        "matchingColumn": "id",
+        "fieldsUi": {
+          "fieldValues": [
+            {"fieldName": "statut", "fieldValue": "Publie"}
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Cron 5min": {"main": [[{"node": "Get Contenus Prets", "type": "main", "index": 0}]]},
+    "Get Contenus Prets": {"main": [[{"node": "Get User Late Accounts", "type": "main", "index": 0}]]},
+    "Get User Late Accounts": {"main": [[{"node": "Preparer Publication", "type": "main", "index": 0}]]},
+    "Preparer Publication": {"main": [[{"node": "Publier via Late API", "type": "main", "index": 0}]]},
+    "Publier via Late API": {"main": [[{"node": "Marquer Publie", "type": "main", "index": 0}]]}
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

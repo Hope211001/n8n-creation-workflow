@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la /c/pROJET/Pytthon/Flask/*.txt /c/pROJET/Pytthon/Flask/*.md /c/pROJET/Pytthon/Flask/*.spec)",
+      "Bash(ls -la /c/pROJET/Pytthon/Flask/*.py)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(npm --version)",
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(npx n8n-mcp:*)",
+      "Bash(printf '{\"\"\"\"jsonrpc\"\"\"\":\"\"\"\"2.0\"\"\"\",\"\"\"\"id\"\"\"\":1,\"\"\"\"method\"\"\"\":\"\"\"\"initialize\"\"\"\",\"\"\"\"params\"\"\"\":{\"\"\"\"protocolVersion\"\"\"\":\"\"\"\"2024-11-05\"\"\"\",\"\"\"\"capabilities\"\"\"\":{},\"\"\"\"clientInfo\"\"\"\":{\"\"\"\"name\"\"\"\":\"\"\"\"test\"\"\"\",\"\"\"\"version\"\"\"\":\"\"\"\"1.0.0\"\"\"\"}}}\\\\n{\"\"\"\"jsonrpc\"\"\"\":\"\"\"\"2.0\"\"\"\",\"\"\"\"method\"\"\"\":\"\"\"\"notifications/initialized\"\"\"\",\"\"\"\"params\"\"\"\":{}}\\\\n{\"\"\"\"jsonrpc\"\"\"\":\"\"\"\"2.0\"\"\"\",\"\"\"\"id\"\"\"\":3,\"\"\"\"method\"\"\"\":\"\"\"\"tools/list\"\"\"\",\"\"\"\"params\"\"\"\":{}}\\\\n')",
+      "Bash(N8N_API_URL=https://n8n.srv903010.hstgr.cloud N8N_API_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1OGEwOTdmYi1hYTdkLTRjMzctYTRmMi01ODkxNmZjZWMxMTUiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwiaWF0IjoxNzczNTQyNzk2LCJleHAiOjE3NzQxMzQwMDB9.DKw8KDaSLg6d4aE4CN5RB-3EcWqG43VUxzBZpYMfO5k MCP_MODE=stdio LOG_LEVEL=error npx n8n-mcp)",
+      "Bash(printf '{\"\"\"\"jsonrpc\"\"\"\":\"\"\"\"2.0\"\"\"\",\"\"\"\"id\"\"\"\":1,\"\"\"\"method\"\"\"\":\"\"\"\"initialize\"\"\"\",\"\"\"\"params\"\"\"\":{\"\"\"\"protocolVersion\"\"\"\":\"\"\"\"2024-11-05\"\"\"\",\"\"\"\"capabilities\"\"\"\":{},\"\"\"\"clientInfo\"\"\"\":{\"\"\"\"name\"\"\"\":\"\"\"\"test\"\"\"\",\"\"\"\"version\"\"\"\":\"\"\"\"1.0.0\"\"\"\"}}}\\\\n{\"\"\"\"jsonrpc\"\"\"\":\"\"\"\"2.0\"\"\"\",\"\"\"\"method\"\"\"\":\"\"\"\"notifications/initialized\"\"\"\",\"\"\"\"params\"\"\"\":{}}\\\\n{\"\"\"\"jsonrpc\"\"\"\":\"\"\"\"2.0\"\"\"\",\"\"\"\"id\"\"\"\":3,\"\"\"\"method\"\"\"\":\"\"\"\"tools/call\"\"\"\",\"\"\"\"params\"\"\"\":{\"\"\"\"name\"\"\"\":\"\"\"\"n8n_health_check\"\"\"\",\"\"\"\"arguments\"\"\"\":{\"\"\"\"mode\"\"\"\":\"\"\"\"diagnostic\"\"\"\"}}}\\\\n')",
+      "Bash(printf '{\"\"\"\"jsonrpc\"\"\"\":\"\"\"\"2.0\"\"\"\",\"\"\"\"id\"\"\"\":1,\"\"\"\"method\"\"\"\":\"\"\"\"initialize\"\"\"\",\"\"\"\"params\"\"\"\":{\"\"\"\"protocolVersion\"\"\"\":\"\"\"\"2024-11-05\"\"\"\",\"\"\"\"capabilities\"\"\"\":{},\"\"\"\"clientInfo\"\"\"\":{\"\"\"\"name\"\"\"\":\"\"\"\"test\"\"\"\",\"\"\"\"version\"\"\"\":\"\"\"\"1.0.0\"\"\"\"}}}\\\\n{\"\"\"\"jsonrpc\"\"\"\":\"\"\"\"2.0\"\"\"\",\"\"\"\"method\"\"\"\":\"\"\"\"notifications/initialized\"\"\"\",\"\"\"\"params\"\"\"\":{}}\\\\n{\"\"\"\"jsonrpc\"\"\"\":\"\"\"\"2.0\"\"\"\",\"\"\"\"id\"\"\"\":3,\"\"\"\"method\"\"\"\":\"\"\"\"tools/call\"\"\"\",\"\"\"\"params\"\"\"\":{\"\"\"\"name\"\"\"\":\"\"\"\"n8n_health_check\"\"\"\",\"\"\"\"arguments\"\"\"\":{\"\"\"\"mode\"\"\"\":\"\"\"\"status\"\"\"\"}}}\\\\n')",
+      "mcp__n8n-mcp__n8n_create_workflow",
+      "mcp__n8n-mcp__n8n_list_workflows",
+      "Bash(curl -s -X PUT \"https://n8n.srv903010.hstgr.cloud/api/v1/workflows/eyyTguWdLeaaB7uA/transfer\" -H \"X-N8N-API-KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1OGEwOTdmYi1hYTdkLTRjMzctYTRmMi01ODkxNmZjZWMxMTUiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwiaWF0IjoxNzczNTQyNzk2LCJleHAiOjE3NzQxMzQwMDB9.DKw8KDaSLg6d4aE4CN5RB-3EcWqG43VUxzBZpYMfO5k\" -H \"Content-Type: application/json\" -d '{\"\"destinationProjectId\"\": \"\"nCzUeMyA9KVsB6lQ\"\"}')",
+      "Bash(curl -s -X PUT \"https://n8n.srv903010.hstgr.cloud/api/v1/workflows/eyyTguWdLeaaB7uA/move\" -H \"X-N8N-API-KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1OGEwOTdmYi1hYTdkLTRjMzctYTRmMi01ODkxNmZjZWMxMTUiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwiaWF0IjoxNzczNTQyNzk2LCJleHAiOjE3NzQxMzQwMDB9.DKw8KDaSLg6d4aE4CN5RB-3EcWqG43VUxzBZpYMfO5k\" -H \"Content-Type: application/json\" -d '{\"\"folderId\"\": \"\"sJm1bjCQM6OTYb8S\"\"}')",
+      "Bash(curl -s -X PATCH \"https://n8n.srv903010.hstgr.cloud/api/v1/workflows/eyyTguWdLeaaB7uA\" -H \"X-N8N-API-KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI1OGEwOTdmYi1hYTdkLTRjMzctYTRmMi01ODkxNmZjZWMxMTUiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwiaWF0IjoxNzczNTQyNzk2LCJleHAiOjE3NzQxMzQwMDB9.DKw8KDaSLg6d4aE4CN5RB-3EcWqG43VUxzBZpYMfO5k\" -H \"Content-Type: application/json\" -d '{\"\"parentFolderId\"\": \"\"sJm1bjCQM6OTYb8S\"\"}')",
+      "Bash(curl -s https://tcikqqcbjgodwghwriwu.supabase.co/rest/v1/ -H 'apikey: sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr' -H 'Authorization: Bearer sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr')",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s https://tcikqqcbjgodwghwriwu.supabase.co/rest/v1/ -H 'apikey: sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr')",
+      "Bash(curl -s \"https://tcikqqcbjgodwghwriwu.supabase.co/rest/v1/content?select=*&limit=1\" -H 'apikey: sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr' -H 'Authorization: Bearer sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr')",
+      "Bash(curl -s \"https://tcikqqcbjgodwghwriwu.supabase.co/rest/v1/users?select=*&limit=2\" -H \"apikey: sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr\" -H \"Authorization: Bearer sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr\")",
+      "Bash(curl -s \"https://tcikqqcbjgodwghwriwu.supabase.co/rest/v1/planning_editorial?select=*&limit=2\" -H \"apikey: sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr\" -H \"Authorization: Bearer sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr\")",
+      "Bash(curl -s \"https://tcikqqcbjgodwghwriwu.supabase.co/rest/v1/brouillons?select=*&limit=2\" -H \"apikey: sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr\" -H \"Authorization: Bearer sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr\")",
+      "Bash(curl -s \"https://tcikqqcbjgodwghwriwu.supabase.co/rest/v1/studio?select=*&limit=2\" -H \"apikey: sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr\" -H \"Authorization: Bearer sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr\")",
+      "Bash(curl -s \"https://tcikqqcbjgodwghwriwu.supabase.co/rest/v1/settings?select=*&limit=2\" -H \"apikey: sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr\" -H \"Authorization: Bearer sb_publishable_wzLxxevEDG86vlPl0gQzAQ_GtR17lSr\")",
+      "mcp__n8n-mcp__search_nodes",
+      "mcp__n8n-mcp__get_node",
+      "WebFetch(domain:getlate.dev)",
+      "WebFetch(domain:docs.getlate.dev)",
+      "mcp__n8n-mcp__n8n_update_partial_workflow",
+      "mcp__n8n-mcp__n8n_get_workflow",
+      "Bash(node -e \":*)",
+      "mcp__n8n-mcp__n8n_update_full_workflow"
+    ]
+  }
+}
